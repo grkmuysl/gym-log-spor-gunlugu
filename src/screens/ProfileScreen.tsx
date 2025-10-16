@@ -9,7 +9,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   Animated,
-  SafeAreaView,
 } from 'react-native';
 import { s, vs } from 'react-native-size-matters';
 import { AppColors } from '../styles/colors';
@@ -19,6 +18,7 @@ import { useProfile } from '../context/ProfileContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CustomSpinner from '../components/Spinner/CustomSpinner';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ProfileScreen: React.FC = () => {
   const {

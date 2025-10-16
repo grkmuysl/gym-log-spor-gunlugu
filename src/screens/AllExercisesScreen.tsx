@@ -7,7 +7,7 @@ import {
   Platform,
 } from 'react-native';
 import React, { useMemo, useRef, useState, useCallback, memo } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context'; // Değişti
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import Exercise from '../components/Exercise/Exercise';
 import { AppColors } from '../styles/colors';

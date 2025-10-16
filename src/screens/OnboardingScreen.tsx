@@ -6,7 +6,6 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
-  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
   Animated,
@@ -20,6 +19,7 @@ import { useProfile } from '../context/ProfileContext';
 import AntDesign from '@react-native-vector-icons/ant-design';
 import { useImagePreloader } from '../hooks/useImagePreloader';
 import { APP_IMAGES } from '../data/AppImages';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface FormData {
   firstName: string;

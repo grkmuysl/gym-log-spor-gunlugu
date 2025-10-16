@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -80,14 +80,15 @@ const GymCalendar = ({
     setWorkoutData(records);
   }, [records]);
 
-  useEffect(() => {
-    if (isWorkoutModalVisible && selectedDate && !workoutData[selectedDate]) {
-      setWorkoutModalVisible(false);
-      setTimeout(() => {
-        setNoWorkoutModalVisible(true);
-      }, 300);
-    }
-  }, [workoutData, isWorkoutModalVisible, selectedDate]);
+  // ❌ BU useEffect'i KALDIR - Modal açılmasını engelliyor
+  // useEffect(() => {
+  //   if (isWorkoutModalVisible && selectedDate && !workoutData[selectedDate]) {
+  //     setWorkoutModalVisible(false);
+  //     setTimeout(() => {
+  //       setNoWorkoutModalVisible(true);
+  //     }, 300);
+  //   }
+  // }, [workoutData, isWorkoutModalVisible, selectedDate]);
 
   useEffect(() => {
     const marked = {};
@@ -121,6 +122,8 @@ const GymCalendar = ({
 
         if (updatedData[selectedDate].length === 0) {
           delete updatedData[selectedDate];
+          // Eğer son egzersiz silindiyse modalı kapat
+          setWorkoutModalVisible(false);
         }
       }
 
@@ -140,18 +143,16 @@ const GymCalendar = ({
 
   const onDayPress = day => {
     const dateString = day.dateString;
-    setSelectedDate(dateString);
 
     if (isDateInFuture(dateString)) {
       return;
     }
 
-    if (workoutData[dateString]) {
-      console.log('tiklandi1');
+    setSelectedDate(dateString);
+
+    if (workoutData[dateString] && workoutData[dateString].length > 0) {
       setWorkoutModalVisible(true);
     } else {
-      console.log('tiklandi2');
-
       setNoWorkoutModalVisible(true);
     }
   };
@@ -240,20 +241,36 @@ const GymCalendar = ({
     <Modal
       isVisible={isWorkoutModalVisible}
       onBackdropPress={() => setWorkoutModalVisible(false)}
+      onModalHide={() => {
+        // Modal kapandığında selectedDate'i temizle
+        if (!isNoWorkoutModalVisible) {
+          setSelectedDate('');
+        }
+      }}
       style={styles.modal}
+      animationIn="slideInUp"
+      animationOut="slideOutDown"
+      animationInTiming={300}
+      animationOutTiming={300}
+      backdropTransitionInTiming={300}
+      backdropTransitionOutTiming={300}
     >
       <View style={styles.modalContent}>
         <Text style={styles.modalTitle}>{formatDate(selectedDate)}</Text>
         <Text style={styles.modalSubtitle}>Yapılan Egzersizler</Text>
 
-        {workoutData[selectedDate] && (
+        {workoutData[selectedDate] && workoutData[selectedDate].length > 0 ? (
           <FlatList
             data={workoutData[selectedDate]}
             renderItem={renderWorkoutItem}
-            keyExtractor={(item, index) => index.toString()}
+            keyExtractor={(item, index) => `${item.id}-${index}`}
             style={styles.workoutList}
             showsVerticalScrollIndicator={false}
           />
+        ) : (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>Egzersiz bulunamadı</Text>
+          </View>
         )}
 
         <View style={styles.btnContainer}>
@@ -279,7 +296,15 @@ const GymCalendar = ({
     <Modal
       isVisible={isNoWorkoutModalVisible}
       onBackdropPress={() => setNoWorkoutModalVisible(false)}
+      onModalHide={() => {
+        // Modal kapandığında selectedDate'i temizle
+        setSelectedDate('');
+      }}
       style={styles.modal}
+      animationIn="zoomIn"
+      animationOut="zoomOut"
+      animationInTiming={300}
+      animationOutTiming={300}
     >
       <View style={styles.noWorkoutModalContent}>
         <Text style={styles.noWorkoutIcon}>💪</Text>
@@ -293,7 +318,11 @@ const GymCalendar = ({
             style={styles.addWorkoutButton}
             onPress={() => {
               setNoWorkoutModalVisible(false);
-              navigation.navigate('AddExerciseScreen', { date: selectedDate });
+              setTimeout(() => {
+                navigation.navigate('AddExerciseScreen', {
+                  date: selectedDate,
+                });
+              }, 300);
             }}
           >
             <Text style={styles.addWorkoutButtonText}>Egzersiz Ekle</Text>
@@ -494,6 +523,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: s(16),
     top: s(16),
+  },
+  emptyContainer: {
+    padding: vs(20),
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: s(14),
+    color: '#999',
+    fontFamily: 'Roboto-Regular',
   },
 });
 
