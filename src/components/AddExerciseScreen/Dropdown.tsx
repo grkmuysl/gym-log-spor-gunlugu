@@ -44,6 +44,7 @@ const Dropdown = ({
         placeholder={placeholder}
         style={styles.dropdown}
         textStyle={styles.dropdownText}
+        arrowIconStyle={styles.arrowIconStyle}
         placeholderStyle={styles.placeholder}
         listMode="MODAL"
         modalProps={{
@@ -88,18 +89,24 @@ const styles = StyleSheet.create({
   },
 
   dropdown: {
-    backgroundColor: '#ffffff',
+    backgroundColor: 'rgba(255,255,255,0.05)',
     borderColor: '#e1e5e9',
     borderWidth: 1.5,
     borderRadius: 12,
     minHeight: vs(50),
     paddingHorizontal: 15,
-    shadowColor: '#000',
+    shadowColor: 'rgba(255,255,255,0.05)',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 3,
   },
+  arrowIconStyle: {
+    width: 20,
+    height: 20,
+    tintColor: AppColors.whiteColor,
+  },
+
   tickIcon: {
     width: 20,
     height: 20,
@@ -107,12 +114,12 @@ const styles = StyleSheet.create({
   },
   dropdownText: {
     fontSize: 16,
-    color: '#2c3e50',
+    color: AppColors.whiteColor,
     fontWeight: '500',
   },
 
   placeholder: {
-    color: '#7f8c8d',
+    color: '#ccc',
     fontSize: 16,
     fontWeight: '400',
   },

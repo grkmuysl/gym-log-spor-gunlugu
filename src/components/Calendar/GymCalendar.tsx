@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   FlatList,
   TouchableOpacity,
   Dimensions,
-  Platform,
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import Modal from 'react-native-modal';
@@ -34,7 +33,6 @@ const GymCalendar = ({
   const [isWorkoutModalVisible, setWorkoutModalVisible] = useState(false);
   const [isNoWorkoutModalVisible, setNoWorkoutModalVisible] = useState(false);
   const [workoutData, setWorkoutData] = useState({});
-  const [markedDates, setMarkedDates] = useState({});
   const [calendarHeight, setCalendarHeight] = useState(vs(350));
 
   const navigation = useNavigation();
@@ -71,25 +69,11 @@ const GymCalendar = ({
     return () => subscription?.remove();
   }, []);
 
-  const addBtnHandle = () => {
-    setWorkoutModalVisible(false);
-    navigation.navigate('AddExerciseScreen', { date: selectedDate });
-  };
-
   useEffect(() => {
     setWorkoutData(records);
   }, [records]);
 
-  useEffect(() => {
-    if (isWorkoutModalVisible && selectedDate && !workoutData[selectedDate]) {
-      setWorkoutModalVisible(false);
-      setTimeout(() => {
-        setNoWorkoutModalVisible(true);
-      }, 300);
-    }
-  }, [workoutData, isWorkoutModalVisible, selectedDate]);
-
-  useEffect(() => {
+  const markedDates = useMemo(() => {
     const marked = {};
     Object.keys(workoutData).forEach(date => {
       marked[date] = {
@@ -105,58 +89,37 @@ const GymCalendar = ({
         },
       };
     });
-    setMarkedDates(marked);
+    return marked;
   }, [workoutData]);
 
-  const handleDeleteRecord = async itemId => {
-    await removeRecord(itemId);
-
-    setWorkoutData(prevData => {
-      const updatedData = { ...prevData };
-
-      if (updatedData[selectedDate]) {
-        updatedData[selectedDate] = updatedData[selectedDate].filter(
-          workout => workout.id !== itemId,
-        );
-
-        if (updatedData[selectedDate].length === 0) {
-          delete updatedData[selectedDate];
-        }
-      }
-
-      return updatedData;
-    });
-  };
-
-  const isDateInFuture = dateString => {
+  const isDateInFuture = useCallback(dateString => {
     const selectedDate = new Date(dateString);
     const today = new Date();
-
     selectedDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
-
     return selectedDate > today;
-  };
+  }, []);
 
-  const onDayPress = day => {
-    const dateString = day.dateString;
-    setSelectedDate(dateString);
+  const onDayPress = useCallback(
+    day => {
+      const dateString = day.dateString;
 
-    if (isDateInFuture(dateString)) {
-      return;
-    }
+      if (isDateInFuture(dateString)) {
+        return;
+      }
 
-    if (workoutData[dateString]) {
-      console.log('tiklandi1');
-      setWorkoutModalVisible(true);
-    } else {
-      console.log('tiklandi2');
+      setSelectedDate(dateString);
 
-      setNoWorkoutModalVisible(true);
-    }
-  };
+      if (workoutData[dateString] && workoutData[dateString].length > 0) {
+        setWorkoutModalVisible(true);
+      } else {
+        setNoWorkoutModalVisible(true);
+      }
+    },
+    [workoutData, isDateInFuture],
+  );
 
-  const formatDate = dateString => {
+  const formatDate = useCallback(dateString => {
     const date = new Date(dateString);
     const options = {
       year: 'numeric',
@@ -165,150 +128,118 @@ const GymCalendar = ({
       weekday: 'long',
     };
     return date.toLocaleDateString('tr-TR', options);
-  };
+  }, []);
 
-  const navigateExerciseDetail = ({ item }) => {
-    const exerciseName = item.exercise || item.exerciseName || item.name;
+  const handleDeleteRecord = useCallback(
+    async itemId => {
+      await removeRecord(itemId);
 
-    const matchedExercise = allExercises?.find(
-      exercise => exercise.name.toLowerCase() === exerciseName?.toLowerCase(),
-    );
+      setWorkoutData(prevData => {
+        const updatedData = { ...prevData };
 
-    if (matchedExercise) {
-      setWorkoutModalVisible(false);
-      navigation.navigate('DetailScreen' as never, matchedExercise as never);
-    } else {
-      setWorkoutModalVisible(false);
-      const defaultExerciseData = {
-        name: exerciseName || 'Bilinmeyen Egzersiz',
-        subtitle: 'Egzersiz detayları',
-        type: 'Genel',
-        difficulty: 'Orta',
-        animationSource: 'default',
-        inputType: 'weight',
-        id: item.id || Date.now().toString(),
-      };
+        if (updatedData[selectedDate]) {
+          updatedData[selectedDate] = updatedData[selectedDate].filter(
+            workout => workout.id !== itemId,
+          );
 
-      navigation.navigate(
-        'DetailScreen' as never,
-        defaultExerciseData as never,
-      );
-    }
-  };
-
-  const renderWorkoutItem = ({ item }) => {
-    const exerciseName = item.exercise || item.exerciseName || item.name;
-    const matchedExercise = allExercises?.find(
-      exercise => exercise.name.toLowerCase() === exerciseName?.toLowerCase(),
-    );
-    const inputType = matchedExercise?.inputType || 'weight';
-
-    // Detay metni
-    let workoutDetails;
-    let durationUnit;
-    if (inputType === 'duration') {
-      exerciseName === 'Koşu Bandı'
-        ? (durationUnit = 'dk')
-        : (durationUnit = 'sn');
-      workoutDetails = `Toplam Süre: ${item.duration || '0'} ${durationUnit}`;
-    } else if (inputType === 'reps') {
-      workoutDetails = `${item.sets} set × ${item.reps} tekrar`;
-    } else {
-      workoutDetails = `${item.sets} set × ${item.reps} tekrar - ${item.weight}kg`;
-    }
-
-    return (
-      <TouchableOpacity
-        style={styles.workoutItem}
-        onPress={() => navigateExerciseDetail({ item })}
-      >
-        <Text style={styles.exerciseName}>{item.exercise}</Text>
-        <Text style={styles.workoutDetails}>{workoutDetails}</Text>
-
-        <AppButton
-          onPress={() => handleDeleteRecord(item.id)}
-          title={
-            <Feather name="trash-2" size={24} color={AppColors.grayBgColor} />
+          if (updatedData[selectedDate].length === 0) {
+            delete updatedData[selectedDate];
+            setWorkoutModalVisible(false);
           }
-          style={styles.deleteBtn}
-        />
-      </TouchableOpacity>
-    );
-  };
+        }
 
-  const WorkoutModal = () => (
-    <Modal
-      isVisible={isWorkoutModalVisible}
-      onBackdropPress={() => setWorkoutModalVisible(false)}
-      style={styles.modal}
-    >
-      <View style={styles.modalContent}>
-        <Text style={styles.modalTitle}>{formatDate(selectedDate)}</Text>
-        <Text style={styles.modalSubtitle}>Yapılan Egzersizler</Text>
+        return updatedData;
+      });
+    },
+    [selectedDate, removeRecord],
+  );
 
-        {workoutData[selectedDate] && (
-          <FlatList
-            data={workoutData[selectedDate]}
-            renderItem={renderWorkoutItem}
-            keyExtractor={(item, index) => index.toString()}
-            style={styles.workoutList}
-            showsVerticalScrollIndicator={false}
-          />
-        )}
+  const navigateExerciseDetail = useCallback(
+    ({ item }) => {
+      const exerciseName = item.exercise || item.exerciseName || item.name;
 
-        <View style={styles.btnContainer}>
-          <AppButton
-            onPress={addBtnHandle}
-            title="Egzersiz Ekle"
-            style={styles.addBtn}
-            textStyle={styles.addBtnText}
-          />
-        </View>
+      const matchedExercise = allExercises?.find(
+        exercise => exercise.name.toLowerCase() === exerciseName?.toLowerCase(),
+      );
 
+      setWorkoutModalVisible(false);
+
+      if (matchedExercise) {
+        setTimeout(() => {
+          navigation.navigate(
+            'DetailScreen' as never,
+            matchedExercise as never,
+          );
+        }, 600);
+      } else {
+        const defaultExerciseData = {
+          name: exerciseName || 'Bilinmeyen Egzersiz',
+          subtitle: 'Egzersiz detayları',
+          type: 'Genel',
+          difficulty: 'Orta',
+          animationSource: 'default',
+          inputType: 'weight',
+          id: item.id || Date.now().toString(),
+        };
+
+        navigation.navigate(
+          'DetailScreen' as never,
+          defaultExerciseData as never,
+        );
+      }
+    },
+    [navigation],
+  );
+
+  const addBtnHandle = useCallback(() => {
+    setWorkoutModalVisible(false);
+    navigation.navigate('AddExerciseScreen', { date: selectedDate });
+  }, [selectedDate, navigation]);
+
+  const renderWorkoutItem = useCallback(
+    ({ item }) => {
+      const exerciseName = item.exercise || item.exerciseName || item.name;
+      const matchedExercise = allExercises?.find(
+        exercise => exercise.name.toLowerCase() === exerciseName?.toLowerCase(),
+      );
+      const inputType = matchedExercise?.inputType || 'weight';
+
+      let workoutDetails;
+      let durationUnit;
+
+      if (inputType === 'duration') {
+        durationUnit = exerciseName === 'Koşu Bandı' ? 'dk' : 'sn';
+        workoutDetails = `Toplam Süre: ${item.duration || '0'} ${durationUnit}`;
+      } else if (inputType === 'reps') {
+        workoutDetails = `${item.sets} set × ${item.reps} tekrar`;
+      } else {
+        workoutDetails = `${item.sets} set × ${item.reps} tekrar - ${item.weight}kg`;
+      }
+
+      return (
         <TouchableOpacity
-          style={styles.closeButtonContainer}
-          onPress={() => setWorkoutModalVisible(false)}
+          style={styles.workoutItem}
+          onPress={() => navigateExerciseDetail({ item })}
         >
-          <Text style={styles.closeButton}>Kapat</Text>
+          <Text style={styles.exerciseName}>{item.exercise}</Text>
+          <Text style={styles.workoutDetails}>{workoutDetails}</Text>
+
+          <AppButton
+            onPress={() => handleDeleteRecord(item.id)}
+            title={
+              <Feather name="trash-2" size={24} color={AppColors.grayBgColor} />
+            }
+            style={styles.deleteBtn}
+          />
         </TouchableOpacity>
-      </View>
-    </Modal>
+      );
+    },
+    [navigateExerciseDetail, handleDeleteRecord],
   );
 
-  const NoWorkoutModal = () => (
-    <Modal
-      isVisible={isNoWorkoutModalVisible}
-      onBackdropPress={() => setNoWorkoutModalVisible(false)}
-      style={styles.modal}
-    >
-      <View style={styles.noWorkoutModalContent}>
-        <Text style={styles.noWorkoutIcon}>💪</Text>
-        <Text style={styles.modalTitle}>{formatDate(selectedDate)}</Text>
-        <Text style={styles.noWorkoutMessage}>
-          Bu tarihte henüz egzersiz kaydı bulunmuyor.
-        </Text>
-
-        <View style={styles.noWorkoutButtonContainer}>
-          <TouchableOpacity
-            style={styles.addWorkoutButton}
-            onPress={() => {
-              setNoWorkoutModalVisible(false);
-              navigation.navigate('AddExerciseScreen', { date: selectedDate });
-            }}
-          >
-            <Text style={styles.addWorkoutButtonText}>Egzersiz Ekle</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.cancelButton}
-            onPress={() => setNoWorkoutModalVisible(false)}
-          >
-            <Text style={styles.cancelButtonText}>İptal</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </Modal>
-  );
+  const selectedWorkouts = useMemo(() => {
+    return workoutData[selectedDate] || [];
+  }, [workoutData, selectedDate]);
 
   return (
     <View style={styles.container}>
@@ -349,8 +280,108 @@ const GymCalendar = ({
         />
       </View>
 
-      <WorkoutModal />
-      <NoWorkoutModal />
+      {/* Workout Modal */}
+      <Modal
+        isVisible={isWorkoutModalVisible}
+        onBackdropPress={() => setWorkoutModalVisible(false)}
+        onBackButtonPress={() => setWorkoutModalVisible(false)}
+        onModalHide={() => setSelectedDate('')}
+        style={styles.modal}
+        animationIn="slideInUp"
+        animationOut="slideOutDown"
+        animationInTiming={300}
+        animationOutTiming={300}
+        backdropTransitionInTiming={300}
+        backdropTransitionOutTiming={300}
+        useNativeDriver={true}
+        hideModalContentWhileAnimating={true}
+        backdropOpacity={0.6}
+      >
+        <View style={styles.modalContent}>
+          <Text style={styles.modalTitle}>{formatDate(selectedDate)}</Text>
+          <Text style={styles.modalSubtitle}>Yapılan Egzersizler</Text>
+
+          {selectedWorkouts.length > 0 ? (
+            <FlatList
+              data={selectedWorkouts}
+              renderItem={renderWorkoutItem}
+              keyExtractor={(item, index) => `${item.id}-${index}`}
+              style={styles.workoutList}
+              showsVerticalScrollIndicator={false}
+              removeClippedSubviews={true}
+              maxToRenderPerBatch={10}
+              windowSize={5}
+            />
+          ) : (
+            <View style={styles.emptyContainer}>
+              <Text style={styles.emptyText}>Egzersiz bulunamadı</Text>
+            </View>
+          )}
+
+          <View style={styles.btnContainer}>
+            <AppButton
+              onPress={addBtnHandle}
+              title="Egzersiz Ekle"
+              style={styles.addBtn}
+              textStyle={styles.addBtnText}
+            />
+          </View>
+
+          <TouchableOpacity
+            style={styles.closeButtonContainer}
+            onPress={() => setWorkoutModalVisible(false)}
+          >
+            <Text style={styles.closeButton}>Kapat</Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
+
+      {/* No Workout Modal */}
+      <Modal
+        isVisible={isNoWorkoutModalVisible}
+        onBackdropPress={() => setNoWorkoutModalVisible(false)}
+        onBackButtonPress={() => setNoWorkoutModalVisible(false)}
+        onModalHide={() => setSelectedDate('')}
+        style={styles.modal}
+        animationIn="zoomIn"
+        animationOut="zoomOut"
+        animationInTiming={300}
+        animationOutTiming={300}
+        useNativeDriver={true}
+        hideModalContentWhileAnimating={true}
+        backdropOpacity={0.6}
+      >
+        <View style={styles.noWorkoutModalContent}>
+          <Text style={styles.noWorkoutIcon}>💪</Text>
+          <Text style={styles.modalTitle}>{formatDate(selectedDate)}</Text>
+          <Text style={styles.noWorkoutMessage}>
+            Bu tarihte henüz egzersiz kaydı bulunmuyor.
+          </Text>
+
+          <View style={styles.noWorkoutButtonContainer}>
+            <TouchableOpacity
+              style={styles.addWorkoutButton}
+              onPress={() => {
+                setNoWorkoutModalVisible(false);
+                setTimeout(() => {
+                  navigation.navigate('AddExerciseScreen', {
+                    date: selectedDate,
+                  });
+                }, 300);
+              }}
+            >
+              <Text style={styles.addWorkoutButtonText}>Egzersiz Ekle</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.cancelButton}
+              onPress={() => setNoWorkoutModalVisible(false)}
+            >
+              <Text style={styles.cancelButtonText}>İptal</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -368,6 +399,7 @@ const styles = StyleSheet.create({
   modal: {
     justifyContent: 'center',
     alignItems: 'center',
+    margin: 0,
   },
   modalContent: {
     backgroundColor: AppColors.whiteColor,
@@ -494,6 +526,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: s(16),
     top: s(16),
+  },
+  emptyContainer: {
+    padding: vs(20),
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: s(14),
+    color: '#999',
+    fontFamily: 'Roboto-Regular',
   },
 });
 

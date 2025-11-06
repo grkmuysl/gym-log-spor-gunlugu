@@ -22,8 +22,9 @@ const BottomTabs = () => {
         tabBarHideOnKeyboard: true,
         tabBarStyle: {
           backgroundColor: AppColors.grayBgColor,
-          height: vs(72),
+          height: vs(60),
           borderTopWidth: 0,
+          paddingTop: vs(6),
         },
       }}
     >

@@ -3,11 +3,11 @@ import {
   Text,
   TouchableOpacity,
   View,
-  TextInput, // Buradan import edin
+  TextInput,
   Platform,
 } from 'react-native';
 import React, { useMemo, useRef, useState, useCallback, memo } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context'; // Değişti
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import Exercise from '../components/Exercise/Exercise';
 import { AppColors } from '../styles/colors';
@@ -101,44 +101,58 @@ const EXERCISE_CATEGORIES: ExerciseCategory[] = [
   },
 ];
 
-const CategoryItem = memo(({ category }: { category: ExerciseCategory }) => {
-  const animation = useRef<LottieView>(null);
+const ExerciseItemMemo = memo(Exercise, (prevProps, nextProps) => {
+  return prevProps.ExerciseItem.id === nextProps.ExerciseItem.id;
+});
 
-  return (
-    <View style={styles.categoryContainer}>
-      <View style={styles.categoryHeader}>
-        <View
-          style={[
-            styles.iconContainer,
-            { backgroundColor: category.color + '90' },
-          ]}
-        >
-          <View style={styles.animationContainer}>
-            <LottieView
-              autoPlay
-              loop
-              ref={animation}
-              style={styles.animation}
-              source={animations[category.animationSource]}
+ExerciseItemMemo.displayName = 'ExerciseItemMemo';
+
+const CategoryItem = memo(
+  ({ category }: { category: ExerciseCategory }) => {
+    const animation = useRef<LottieView>(null);
+
+    return (
+      <View style={styles.categoryContainer}>
+        <View style={styles.categoryHeader}>
+          <View
+            style={[
+              styles.iconContainer,
+              { backgroundColor: category.color + '90' },
+            ]}
+          >
+            <View style={styles.animationContainer}>
+              <LottieView
+                autoPlay
+                loop
+                ref={animation}
+                style={styles.animation}
+                source={animations[category.animationSource]}
+              />
+            </View>
+          </View>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>{category.title}</Text>
+            <View
+              style={[styles.underline, { backgroundColor: category.color }]}
             />
           </View>
         </View>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>{category.title}</Text>
-          <View
-            style={[styles.underline, { backgroundColor: category.color }]}
-          />
+
+        <View>
+          {category.data.map(exercise => (
+            <ExerciseItemMemo key={exercise.id} ExerciseItem={exercise} />
+          ))}
         </View>
       </View>
-
-      <View>
-        {category.data.map(exercise => (
-          <Exercise key={exercise.id} ExerciseItem={exercise} />
-        ))}
-      </View>
-    </View>
-  );
-});
+    );
+  },
+  (prevProps, nextProps) => {
+    return (
+      prevProps.category.title === nextProps.category.title &&
+      prevProps.category.data.length === nextProps.category.data.length
+    );
+  },
+);
 
 CategoryItem.displayName = 'CategoryItem';
 
@@ -228,9 +242,23 @@ const AllExercisesScreen = () => {
             renderItem={renderCategory}
             keyExtractor={categoryKeyExtractor}
             showsVerticalScrollIndicator={false}
-            estimatedItemSize={400}
+            estimatedItemSize={1234}
+            overrideItemLayout={(layout, item) => {
+              const HEADER_HEIGHT = 80;
+              const EXERCISE_HEIGHT = 90;
+              const CATEGORY_PADDING = 24;
+
+              const exerciseCount = item.data.length;
+              layout.size =
+                HEADER_HEIGHT +
+                exerciseCount * EXERCISE_HEIGHT +
+                CATEGORY_PADDING;
+            }}
+            drawDistance={2000}
+            estimatedListSize={{ height: 800, width: 400 }}
             extraData={searchString}
             getItemType={() => 'category'}
+            removeClippedSubviews={true}
             keyboardShouldPersistTaps="handled"
           />
         </View>
@@ -282,7 +310,7 @@ const styles = StyleSheet.create({
     fontSize: s(16),
     fontFamily: 'Roboto-Regular',
     paddingVertical: 0,
-    height: Platform.OS === 'android' ? vs(40) : vs(20),
+    height: Platform.OS === 'android' ? vs(28) : vs(20),
   },
 
   clearButton: {
