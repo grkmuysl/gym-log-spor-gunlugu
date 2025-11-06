@@ -12,6 +12,7 @@ import OnboardingScreen from './src/screens/OnboardingScreen';
 import { LocaleConfig } from 'react-native-calendars';
 import CustomSpinner from './src/components/Spinner/CustomSpinner';
 import { AppColors } from './src/styles/colors';
+import BootSplash from 'react-native-bootsplash';
 
 if (__DEV__) {
   require('./ReactotronConfig');
@@ -65,6 +66,15 @@ const { width, height } = Dimensions.get('window');
 export default function App() {
   const [appIsReady, setAppIsReady] = useState(false);
   const [dimensions, setDimensions] = useState({ width, height });
+
+  useEffect(() => {
+    const init = async () => {};
+
+    init().finally(async () => {
+      await BootSplash.hide({ fade: true });
+      console.log('BootSplash has been hidden successfully');
+    });
+  }, []);
 
   useEffect(() => {
     const prepareApp = async () => {

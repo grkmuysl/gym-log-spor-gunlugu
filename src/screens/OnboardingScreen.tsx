@@ -357,7 +357,7 @@ const OnboardingScreen = () => {
                   activeOpacity={0.8}
                 >
                   <AntDesign
-                    name="arrowleft"
+                    name="arrow-left"
                     size={18}
                     color={AppColors.lightGray}
                     style={styles.backIcon}
@@ -389,7 +389,7 @@ const OnboardingScreen = () => {
                     <Text style={styles.nextButtonText}>{getButtonText()}</Text>
                     {currentStep !== steps.length - 1 && (
                       <AntDesign
-                        name="arrowright"
+                        name="arrow-right"
                         size={18}
                         color="white"
                         style={styles.iconStlye}

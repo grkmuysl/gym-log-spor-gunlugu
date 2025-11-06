@@ -103,10 +103,10 @@ const AddExerciseScreen = () => {
     setSelectedExercise(null);
     setSelectedExerciseType(null);
     setSelectedExerciseName(null);
-    setSelectedReps(null);
-    setSelectedSets(null);
-    setSelectedWeight(null);
-    setSelectedDuration(null);
+    setSelectedReps(1);
+    setSelectedSets(1);
+    setSelectedWeight(1);
+    setSelectedDuration(1);
   };
 
   const addExercise = () => {
@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
   goBackBtn: {
     position: 'absolute',
     left: s(24),
-    top: vs(68),
+    top: vs(48),
     zIndex: 6000,
   },
   title: {
