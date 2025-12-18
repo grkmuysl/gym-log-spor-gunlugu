@@ -7,37 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* libPods-GymLogSporGunlugu.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-GymLogSporGunlugu.a */; };
+		0FBF26B9E9D040FA9CE35619 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2A2E8C7AB314F2E8CD5C715 /* BootSplash.storyboard */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2A8B2FC6F1B6DA04C246949B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		4C1E8D01063940F5AD591880 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 793A1B6A20364E548247E232 /* Colors.xcassets */; };
+		4DA213731E974CF1A476B49E /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */; };
+		544E3C567169B8CF49A2DFA6 /* libPods-GymLogSporGunlugu.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DB9AB53F48E6D4309F6D3DFF /* libPods-GymLogSporGunlugu.a */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		7F33655E93E54C30B8D033DE /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CD342705E614C2F965607C9 /* Roboto-Light.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		AFA81D2E21194E538A7F6241 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0202A2DA35084DD5A206EF01 /* Roboto-Bold.ttf */; };
-		7F33655E93E54C30B8D033DE /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CD342705E614C2F965607C9 /* Roboto-Light.ttf */; };
-		4DA213731E974CF1A476B49E /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */; };
 		C24EC0FF31D8453688C251E7 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F9E1DE8407B64958A8D49127 /* Roboto-Regular.ttf */; };
 		E65407786ADE4535B7302781 /* Roboto-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B2EBD6C0EC2A4766BD4E37D4 /* Roboto-SemiBold.ttf */; };
-		0FBF26B9E9D040FA9CE35619 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A2A2E8C7AB314F2E8CD5C715 /* BootSplash.storyboard */; };
-		4C1E8D01063940F5AD591880 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 793A1B6A20364E548247E232 /* Colors.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0202A2DA35084DD5A206EF01 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Bold.ttf"; path = "../src/assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* GymLogSporGunlugu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GymLogSporGunlugu.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = GymLogSporGunlugu/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = GymLogSporGunlugu/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = GymLogSporGunlugu/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		3B4392A12AC88292D35C810B /* Pods-GymLogSporGunlugu.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GymLogSporGunlugu.debug.xcconfig"; path = "Target Support Files/Pods-GymLogSporGunlugu/Pods-GymLogSporGunlugu.debug.xcconfig"; sourceTree = "<group>"; };
-		5709B34CF0A7D63546082F79 /* Pods-GymLogSporGunlugu.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GymLogSporGunlugu.release.xcconfig"; path = "Target Support Files/Pods-GymLogSporGunlugu/Pods-GymLogSporGunlugu.release.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-GymLogSporGunlugu.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GymLogSporGunlugu.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		20847ACD6647A3D720FCE2D3 /* Pods-GymLogSporGunlugu.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GymLogSporGunlugu.debug.xcconfig"; path = "Target Support Files/Pods-GymLogSporGunlugu/Pods-GymLogSporGunlugu.debug.xcconfig"; sourceTree = "<group>"; };
+		5CD342705E614C2F965607C9 /* Roboto-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Light.ttf"; path = "../src/assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = GymLogSporGunlugu/AppDelegate.swift; sourceTree = "<group>"; };
+		793A1B6A20364E548247E232 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = GymLogSporGunlugu/Colors.xcassets; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = GymLogSporGunlugu/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A2A2E8C7AB314F2E8CD5C715 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = GymLogSporGunlugu/BootSplash.storyboard; sourceTree = "<group>"; };
+		AD2BF13AA5659E52E9ED0CFE /* Pods-GymLogSporGunlugu.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GymLogSporGunlugu.release.xcconfig"; path = "Target Support Files/Pods-GymLogSporGunlugu/Pods-GymLogSporGunlugu.release.xcconfig"; sourceTree = "<group>"; };
+		B2EBD6C0EC2A4766BD4E37D4 /* Roboto-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-SemiBold.ttf"; path = "../src/assets/fonts/Roboto-SemiBold.ttf"; sourceTree = "<group>"; };
+		DB9AB53F48E6D4309F6D3DFF /* libPods-GymLogSporGunlugu.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-GymLogSporGunlugu.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Medium.ttf"; path = "../src/assets/fonts/Roboto-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		0202A2DA35084DD5A206EF01 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; name = "Roboto-Bold.ttf"; path = "../src/assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5CD342705E614C2F965607C9 /* Roboto-Light.ttf */ = {isa = PBXFileReference; name = "Roboto-Light.ttf"; path = "../src/assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */ = {isa = PBXFileReference; name = "Roboto-Medium.ttf"; path = "../src/assets/fonts/Roboto-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F9E1DE8407B64958A8D49127 /* Roboto-Regular.ttf */ = {isa = PBXFileReference; name = "Roboto-Regular.ttf"; path = "../src/assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B2EBD6C0EC2A4766BD4E37D4 /* Roboto-SemiBold.ttf */ = {isa = PBXFileReference; name = "Roboto-SemiBold.ttf"; path = "../src/assets/fonts/Roboto-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A2A2E8C7AB314F2E8CD5C715 /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "GymLogSporGunlugu/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		793A1B6A20364E548247E232 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "GymLogSporGunlugu/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
+		F9E1DE8407B64958A8D49127 /* Roboto-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Regular.ttf"; path = "../src/assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,13 +46,26 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-GymLogSporGunlugu.a in Frameworks */,
+				544E3C567169B8CF49A2DFA6 /* libPods-GymLogSporGunlugu.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0F7D9756428B49A7BD78417A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0202A2DA35084DD5A206EF01 /* Roboto-Bold.ttf */,
+				5CD342705E614C2F965607C9 /* Roboto-Light.ttf */,
+				E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */,
+				F9E1DE8407B64958A8D49127 /* Roboto-Regular.ttf */,
+				B2EBD6C0EC2A4766BD4E37D4 /* Roboto-SemiBold.ttf */,
+			);
+			name = Resources;
+			path = "";
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* GymLogSporGunlugu */ = {
 			isa = PBXGroup;
 			children = (
@@ -70,7 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-GymLogSporGunlugu.a */,
+				DB9AB53F48E6D4309F6D3DFF /* libPods-GymLogSporGunlugu.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -108,24 +122,11 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				3B4392A12AC88292D35C810B /* Pods-GymLogSporGunlugu.debug.xcconfig */,
-				5709B34CF0A7D63546082F79 /* Pods-GymLogSporGunlugu.release.xcconfig */,
+				20847ACD6647A3D720FCE2D3 /* Pods-GymLogSporGunlugu.debug.xcconfig */,
+				AD2BF13AA5659E52E9ED0CFE /* Pods-GymLogSporGunlugu.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		0F7D9756428B49A7BD78417A /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				0202A2DA35084DD5A206EF01 /* Roboto-Bold.ttf */,
-				5CD342705E614C2F965607C9 /* Roboto-Light.ttf */,
-				E7AD764483454DBEB7E3717D /* Roboto-Medium.ttf */,
-				F9E1DE8407B64958A8D49127 /* Roboto-Regular.ttf */,
-				B2EBD6C0EC2A4766BD4E37D4 /* Roboto-SemiBold.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -134,13 +135,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "GymLogSporGunlugu" */;
 			buildPhases = (
-				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				91A70C87DF57655056AA71DF /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
-				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				1EB7F17ADBB79F4C7A7CEC6E /* [CP] Embed Pods Frameworks */,
+				B40D627FA1E17422E445592D /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -196,6 +197,7 @@
 				E65407786ADE4535B7302781 /* Roboto-SemiBold.ttf in Resources */,
 				0FBF26B9E9D040FA9CE35619 /* BootSplash.storyboard in Resources */,
 				4C1E8D01063940F5AD591880 /* Colors.xcassets in Resources */,
+				2A8B2FC6F1B6DA04C246949B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -218,7 +220,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
+		1EB7F17ADBB79F4C7A7CEC6E /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -235,7 +237,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GymLogSporGunlugu/Pods-GymLogSporGunlugu-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
+		91A70C87DF57655056AA71DF /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -257,7 +259,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
+		B40D627FA1E17422E445592D /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -290,7 +292,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-GymLogSporGunlugu.debug.xcconfig */;
+			baseConfigurationReference = 20847ACD6647A3D720FCE2D3 /* Pods-GymLogSporGunlugu.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -318,7 +320,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5709B34CF0A7D63546082F79 /* Pods-GymLogSporGunlugu.release.xcconfig */;
+			baseConfigurationReference = AD2BF13AA5659E52E9ED0CFE /* Pods-GymLogSporGunlugu.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -411,7 +413,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -476,7 +481,9 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
