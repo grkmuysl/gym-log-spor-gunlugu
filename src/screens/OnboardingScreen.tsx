@@ -295,6 +295,21 @@ const OnboardingScreen = () => {
 
   const currentStepData = steps[currentStep];
 
+  // Buton içeriğini tekrar tekrar yazmamak için bir fonksiyon
+  const renderButtonContent = () => (
+    <View style={styles.buttonContent}>
+      <Text style={styles.nextButtonText}>{getButtonText()}</Text>
+      {currentStep !== steps.length - 1 && (
+        <AntDesign
+          name="arrow-right"
+          size={18}
+          color="white"
+          style={styles.iconStlye}
+        />
+      )}
+    </View>
+  );
+
   return (
     <LinearGradient
       colors={[AppColors.blackBgColor, AppColors.grayBgColor]}
@@ -375,28 +390,39 @@ const OnboardingScreen = () => {
                 activeOpacity={0.8}
                 disabled={isButtonDisabled()}
               >
-                <LinearGradient
-                  colors={
-                    isButtonDisabled()
-                      ? [AppColors.lightGray, AppColors.lightGray]
-                      : [AppColors.limeGreenColor, '#4ECDC4']
-                  }
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={styles.nextButton}
-                >
-                  <View style={styles.buttonContent}>
-                    <Text style={styles.nextButtonText}>{getButtonText()}</Text>
-                    {currentStep !== steps.length - 1 && (
-                      <AntDesign
-                        name="arrow-right"
-                        size={18}
-                        color="white"
-                        style={styles.iconStlye}
-                      />
-                    )}
+                {/* ------------------------------------------
+                  BURADA IOS/ANDROID AYRIMI YAPILDI 
+                  ------------------------------------------
+                */}
+                {Platform.OS === 'ios' ? (
+                  // iOS için düz renkli View
+                  <View
+                    style={[
+                      styles.nextButton,
+                      {
+                        backgroundColor: isButtonDisabled()
+                          ? AppColors.lightGray
+                          : AppColors.limeGreenColor,
+                      },
+                    ]}
+                  >
+                    {renderButtonContent()}
                   </View>
-                </LinearGradient>
+                ) : (
+                  // Android için LinearGradient
+                  <LinearGradient
+                    colors={
+                      isButtonDisabled()
+                        ? [AppColors.lightGray, AppColors.lightGray]
+                        : [AppColors.limeGreenColor, '#4ECDC4']
+                    }
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.nextButton}
+                  >
+                    {renderButtonContent()}
+                  </LinearGradient>
+                )}
               </TouchableOpacity>
             </View>
           )}
@@ -547,6 +573,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  // buttonContent style'ı orijinal kodda eksik görünüyordu ancak render içinde kullanılmıştı.
+  // Layout'u bozmamak için buraya ekliyorum:
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   nextButtonText: {
     fontSize: s(16),
     fontFamily: 'Roboto-Bold',
@@ -554,7 +587,7 @@ const styles = StyleSheet.create({
   },
   iconStlye: {
     position: 'absolute',
-    marginLeft: s(32),
+    marginLeft: s(48),
     marginTop: s(3),
   },
   backIcon: {
