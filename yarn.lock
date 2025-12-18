@@ -1676,6 +1676,14 @@
     picocolors "^1.1.1"
     plist "^3.1.0"
 
+"@react-native-vector-icons/common@^12.4.0":
+  version "12.4.0"
+  resolved "https://registry.yarnpkg.com/@react-native-vector-icons/common/-/common-12.4.0.tgz#60fc6f4d9a0e7e7b06f7c3a996e320c72c588a15"
+  dependencies:
+    find-up "^7.0.0"
+    picocolors "^1.1.1"
+    plist "^3.1.0"
+
 "@react-native-vector-icons/evil-icons@^12.3.0":
   version "12.3.0"
   resolved "https://registry.yarnpkg.com/@react-native-vector-icons/evil-icons/-/evil-icons-12.3.0.tgz#07424dbdf8b3d3dfc6bbad90d01a4e9fd2c8977a"
@@ -1724,12 +1732,12 @@
   dependencies:
     "@react-native-vector-icons/common" "^12.3.0"
 
-"@react-native-vector-icons/material-icons@^12.3.0":
-  version "12.3.0"
-  resolved "https://registry.yarnpkg.com/@react-native-vector-icons/material-icons/-/material-icons-12.3.0.tgz#e93aeffef628d651273d2c2707c2e51f372f2f93"
-  integrity sha512-W9rhgfc8zKKXhZa/099un/RSNFgO6aHhJR2r6rodvTlO+ZRXq2GbU38CMBwhomJxyErcfmlR7En6wSdtLykYVQ==
+"@react-native-vector-icons/material-icons@^12.4.0":
+  version "12.4.0"
+  resolved "https://registry.yarnpkg.com/@react-native-vector-icons/material-icons/-/material-icons-12.4.0.tgz#818d1818a3978c596fa8fe3a1ac1cf65bc9f2ae2"
+  integrity sha512-R0C2BBoZZ5sjZJYLbFx1vfyYwfbOcBHRYzRHDKUlsCdplc34HLa0JyHYGMGx3q5xHAJB6Dl4N2cmZUVALuJ60w==
   dependencies:
-    "@react-native-vector-icons/common" "^12.3.0"
+    "@react-native-vector-icons/common" "^12.4.0"
 
 "@react-native-vector-icons/octicons@^20.3.0":
   version "20.3.0"

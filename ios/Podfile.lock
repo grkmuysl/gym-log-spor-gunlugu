@@ -1936,7 +1936,7 @@ PODS:
   - react-native-vector-icons-fontawesome5-pro (12.2.0)
   - react-native-vector-icons-fontisto (12.3.0)
   - react-native-vector-icons-ionicons (12.3.0)
-  - react-native-vector-icons-material-icons (12.3.0)
+  - react-native-vector-icons-material-icons (12.4.0)
   - react-native-vector-icons-octicons (20.3.0)
   - React-NativeModulesApple (0.82.0):
     - boost
@@ -2956,7 +2956,7 @@ SPEC CHECKSUMS:
   react-native-vector-icons-fontawesome5-pro: dfc37d6526ce303ef2cb3c7259b1f245b373f7ee
   react-native-vector-icons-fontisto: e4bd066699d05136908cefa3c98526c32c02cfad
   react-native-vector-icons-ionicons: ad07e944a092a5cf71b8b569d8f5ce2bf674c415
-  react-native-vector-icons-material-icons: eff7417eb1ac6c740ab802837ad34b8233fded34
+  react-native-vector-icons-material-icons: d67e485a05560416ff6b5977d5fa7e0eb6af6870
   react-native-vector-icons-octicons: cc1b6b6586a0c734a49b7929ca8027ff72b372cb
   React-NativeModulesApple: 628df250681ccb569bd203494ed5187269580d6f
   React-oscompat: 80ca388c4831481cd03a6b45ecfc82739ca9a95e
